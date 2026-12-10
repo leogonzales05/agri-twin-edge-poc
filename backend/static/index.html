@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri-Twin Edge POC — Dashboard Kalman</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Agri-Twin Edge POC</h1>
+      <p class="subtitle">Simulación 5 nodos · Filtro Kalman en Edge · Telemetría en tiempo real</p>
+    </div>
+    <div class="status-group">
+      <span class="badge" id="latestCycleBadge">Último ciclo: —</span>
+      <span class="badge badge-scenario" id="scenarioBadge">Escenario: —</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="control-item">
+        <label for="runSelect">Corrida (<code>run_id</code>)</label>
+        <select id="runSelect"></select>
+      </div>
+      <div class="control-item">
+        <label for="nodeSelect">Nodo</label>
+        <select id="nodeSelect">
+          <option value="N1">N1</option>
+          <option value="N2">N2</option>
+          <option value="N3">N3</option>
+          <option value="N4">N4</option>
+          <option value="N5">N5</option>
+        </select>
+      </div>
+      <div class="control-item">
+        <label for="varSelect">Variable</label>
+        <select id="varSelect">
+          <option value="moisture_pct">Humedad del suelo (%)</option>
+          <option value="ec_ds_m">Conductividad eléctrica (dS/m)</option>
+        </select>
+      </div>
+      <div class="control-actions">
+        <button id="refreshBtn" class="btn btn-secondary">Actualizar</button>
+        <button id="exportCsvBtn" class="btn btn-primary">Exportar CSV</button>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-header">
+        <h2 id="chartTitle">Serie temporal</h2>
+        <div class="legend">
+          <span class="legend-item"><i class="swatch ref"></i> Referencia</span>
+          <span class="legend-item"><i class="swatch raw"></i> Cruda</span>
+          <span class="legend-item"><i class="swatch filt"></i> Filtrada (Kalman)</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="seriesCanvas" width="1040" height="380"></canvas>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="card metric-card">
+        <h3>Error Absoluto Medio (MAE)</h3>
+        <div id="maeMetrics" class="metric-body">Sin datos</div>
+      </div>
+      <div class="card metric-card">
+        <h3>Latencia de Filtrado vs Total</h3>
+        <div id="timingMetrics" class="metric-body">Sin datos</div>
+      </div>
+      <div class="card metric-card">
+        <h3>Métricas de Evento (N4 / N5)</h3>
+        <div id="eventMetrics" class="metric-body">Sin evento activo</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

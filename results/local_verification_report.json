@@ -1,0 +1,212 @@
+{
+  "scenarios": {
+    "noise": {
+      "run_id": "local_noise_s42",
+      "csv_rows": 125,
+      "metrics": {
+        "run_id": "local_noise_s42",
+        "scenario": "noise",
+        "cycles_linked": 25,
+        "latest_cycle_id": 25,
+        "mae": {
+          "moisture_pct": {
+            "raw_mae": 0.4446,
+            "filtered_mae": 0.2564,
+            "mae_reduction_pct": 42.33,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          },
+          "ec_ds_m": {
+            "raw_mae": 0.0478,
+            "filtered_mae": 0.0334,
+            "mae_reduction_pct": 30.13,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          }
+        },
+        "spike_n4": null,
+        "ec_step_n5": null,
+        "timing": {
+          "total_batches_sent": 25,
+          "total_batches_received": 25,
+          "batches_without_result": 0,
+          "batches_over_3s": 0,
+          "filter_time_ms": {
+            "avg": 0.0808,
+            "p95": 0.0893,
+            "max": 0.1126
+          },
+          "total_roundtrip_ms": {
+            "avg": 3.191,
+            "p95": 6.9638,
+            "max": 22.0348
+          }
+        }
+      }
+    },
+    "spike_n4": {
+      "run_id": "local_spike_n4_s42",
+      "csv_rows": 125,
+      "metrics": {
+        "run_id": "local_spike_n4_s42",
+        "scenario": "spike_n4",
+        "cycles_linked": 25,
+        "latest_cycle_id": 25,
+        "mae": {
+          "moisture_pct": {
+            "raw_mae": 0.5881,
+            "filtered_mae": 0.2552,
+            "mae_reduction_pct": 56.61,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          },
+          "ec_ds_m": {
+            "raw_mae": 0.0778,
+            "filtered_mae": 0.0335,
+            "mae_reduction_pct": 56.94,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          }
+        },
+        "spike_n4": {
+          "moisture_pct": {
+            "spike_cycle": 10,
+            "tolerance": 0.5,
+            "raw_peak_error": 17.14,
+            "filtered_peak_error": 0.56,
+            "attenuation_abs": 16.58,
+            "attenuation_pct": 96.73,
+            "recovery_cycles": 2
+          },
+          "ec_ds_m": {
+            "spike_cycle": 10,
+            "tolerance": 0.1,
+            "raw_peak_error": 3.45,
+            "filtered_peak_error": 0.01,
+            "attenuation_abs": 3.44,
+            "attenuation_pct": 99.71,
+            "recovery_cycles": 0
+          }
+        },
+        "ec_step_n5": null,
+        "timing": {
+          "total_batches_sent": 25,
+          "total_batches_received": 25,
+          "batches_without_result": 0,
+          "batches_over_3s": 0,
+          "filter_time_ms": {
+            "avg": 0.0841,
+            "p95": 0.0935,
+            "max": 0.1472
+          },
+          "total_roundtrip_ms": {
+            "avg": 5.3806,
+            "p95": 6.8533,
+            "max": 31.43
+          }
+        }
+      }
+    },
+    "ec_step_n5": {
+      "run_id": "local_ec_step_n5_s42",
+      "csv_rows": 125,
+      "metrics": {
+        "run_id": "local_ec_step_n5_s42",
+        "scenario": "ec_step_n5",
+        "cycles_linked": 25,
+        "latest_cycle_id": 25,
+        "mae": {
+          "moisture_pct": {
+            "raw_mae": 0.4446,
+            "filtered_mae": 0.2564,
+            "mae_reduction_pct": 42.33,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          },
+          "ec_ds_m": {
+            "raw_mae": 0.0478,
+            "filtered_mae": 0.1132,
+            "mae_reduction_pct": -136.82,
+            "sample_count": 115,
+            "warmup_cycles_excluded": 2
+          }
+        },
+        "spike_n4": null,
+        "ec_step_n5": {
+          "step_cycle": 10,
+          "ref_before": 3.5833,
+          "ref_after": 5.08,
+          "delta_ref": 1.4967,
+          "target_90_pct": 4.9303,
+          "cycles_to_90_pct": 13,
+          "reached_at_cycle": 22
+        },
+        "timing": {
+          "total_batches_sent": 25,
+          "total_batches_received": 25,
+          "batches_without_result": 0,
+          "batches_over_3s": 0,
+          "filter_time_ms": {
+            "avg": 0.0811,
+            "p95": 0.0869,
+            "max": 0.0878
+          },
+          "total_roundtrip_ms": {
+            "avg": 4.4616,
+            "p95": 6.1272,
+            "max": 31.8181
+          }
+        }
+      }
+    }
+  },
+  "realtime_3s_check": {
+    "run_id": "local_realtime_3s_s42",
+    "metrics": {
+      "run_id": "local_realtime_3s_s42",
+      "scenario": "noise",
+      "cycles_linked": 4,
+      "latest_cycle_id": 4,
+      "mae": {
+        "moisture_pct": {
+          "raw_mae": 0.443,
+          "filtered_mae": 0.228,
+          "mae_reduction_pct": 48.53,
+          "sample_count": 10,
+          "warmup_cycles_excluded": 2
+        },
+        "ec_ds_m": {
+          "raw_mae": 0.058,
+          "filtered_mae": 0.039,
+          "mae_reduction_pct": 32.76,
+          "sample_count": 10,
+          "warmup_cycles_excluded": 2
+        }
+      },
+      "spike_n4": null,
+      "ec_step_n5": null,
+      "timing": {
+        "total_batches_sent": 4,
+        "total_batches_received": 4,
+        "batches_without_result": 0,
+        "batches_over_3s": 0,
+        "filter_time_ms": {
+          "avg": 0.0837,
+          "p95": 0.1019,
+          "max": 0.1019
+        },
+        "total_roundtrip_ms": {
+          "avg": 5.8455,
+          "p95": 18.3492,
+          "max": 18.3492
+        }
+      }
+    }
+  },
+  "dashboard_checks": {
+    "index_status": 200,
+    "app_js_status": 200,
+    "series_n4_points": 25,
+    "series_n4_latest_cycle": 25
+  }
+}

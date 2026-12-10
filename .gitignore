@@ -1,0 +1,15 @@
+# Python virtual environment & caches
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment secrets & Docker archives
+.env
+*.tar
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
