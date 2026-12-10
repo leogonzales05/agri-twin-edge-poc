@@ -89,11 +89,16 @@ docker run -d \
   -e FILTER_PORT=8091 \
   -e BACKEND_URL=http://192.168.51.207:8081 \
   -e FORWARD_TIMEOUT_SEC=2.5 \
+  -e FORWARD_MODE=async_batch \
+  -e BATCH_FLUSH_INTERVAL_SEC=0.5 \
+  -e BATCH_MAX_SIZE=250 \
   agri-twin-filter:arm64
 
 # Verificar salud del servicio en la Raspberry Pi
 curl http://192.168.51.233:8091/health
 ```
+
+> `FORWARD_MODE` soporta `sync` (reenvío inmediato por petición) o `async_batch` (cola en memoria + micro-batching hacia `/api/telemetry-batch` cada `BATCH_FLUSH_INTERVAL_SEC`).
 
 Luego, en la laptop (`192.168.51.207`), inicia el backend (`0.0.0.0:8081`) y apunta el simulador a la Raspberry Pi:
 
@@ -106,3 +111,33 @@ Luego, en la laptop (`192.168.51.207`), inicia el backend (`0.0.0.0:8081`) y apu
   --filter-url http://192.168.51.233:8091 `
   --backend-url http://127.0.0.1:8081
 ```
+
+---
+
+## 3. Prueba de estrés escalonada (`stress_test.py`)
+
+Permite medir hasta cuántos nodos concurrentes soporta la Raspberry Pi antes de superar 3 s o perder lecturas (guarda el reporte en `results/stress_test_report.json`):
+
+```powershell
+# Contra Raspberry Pi (ej. 192.168.51.236)
+.\.venv\Scripts\python.exe stress_test.py `
+  --nodes-list 5,25,50,100,200 `
+  --cycles 5 `
+  --interval 3.0 `
+  --mode concurrent `
+  --filter-url http://192.168.51.236:8091 `
+  --backend-url http://127.0.0.1:8081
+
+# En modo local autocontenido
+.\.venv\Scripts\python.exe stress_test.py --local-self-test --nodes-list 5,25,50 --cycles 3 --interval 0.2 --mode concurrent --forward-mode async_batch
+```
+
+### Resultados medidos en Raspberry Pi (`async_batch`, modo `concurrent`, 5 ciclos/etapa)
+
+| Nodos (`N`) | Lecturas recibidas | Errores HTTP | Filtrado prom / P95 | Roundtrip total prom / P95 | `> 3 s` | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 5 | 25 / 25 | 0 | 0.613 / 0.798 ms | 296.47 / 413.88 ms | 0 | `OK` |
+| 25 | 125 / 125 | 0 | 2.414 / 3.257 ms | 317.28 / 446.87 ms | 0 | `OK` |
+| 50 | 250 / 250 | 0 | 3.528 / 4.318 ms | 357.74 / 502.11 ms | 0 | `OK` |
+| 100 | 500 / 500 | 0 | 7.192 / 8.928 ms | 657.45 / 785.20 ms | 0 | `OK` |
+| 200 | 1000 / 1000 | 0 | 14.992 / 17.611 ms | 1076.29 / 1247.44 ms | 0 | `OK` |
